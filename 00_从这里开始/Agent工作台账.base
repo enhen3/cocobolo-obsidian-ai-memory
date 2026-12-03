@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.hasTag("agent-log")
+    - '!file.inFolder("99_模板与规范")'
+    - '!file.inFolder("90_私密隔离区")'
+properties:
+  file.name:
+    displayName: 日志日期
+  note.agents:
+    displayName: 参与Agent
+  note.summary:
+    displayName: 核心进展
+  note.status:
+    displayName: 交接状态
+views:
+  - type: table
+    name: 多Agent共享台账
+    order:
+      - file.name
+      - agents
+      - summary
+      - status
+    sort:
+      - property: file.name
+        direction: DESC

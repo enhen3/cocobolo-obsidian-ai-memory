@@ -1,0 +1,42 @@
+filters:
+  and:
+    - file.hasTag("project")
+    - '!file.hasTag("test")'
+    - '!file.inFolder("99_模板与规范")'
+    - '!file.inFolder("90_私密隔离区")'
+properties:
+  file.name:
+    displayName: 项目名称
+  note.status:
+    displayName: 状态
+  note.priority:
+    displayName: 优先级
+  note.owner_agent:
+    displayName: 最近经手Agent
+  note.updated:
+    displayName: 更新日期
+views:
+  - type: table
+    name: 全部项目
+    order:
+      - file.name
+      - status
+      - priority
+      - owner_agent
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: 进行中
+    filters:
+      and:
+        - status == "进行中"
+    order:
+      - file.name
+      - priority
+      - owner_agent
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

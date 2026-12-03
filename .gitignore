@@ -1,0 +1,17 @@
+# macOS / Windows 系统垃圾文件
+.DS_Store
+Thumbs.db
+
+# Obsidian 动态布局与本地缓存（保留 app.json 与 core-plugins.json 开箱即用配置）
+.trash/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# 临时 Agent 锁文件（推荐全局安装 skills，避免写入仓库）
+.agents/
+skills-lock.json
+
+# 如需将个人笔记库推送到远端 Git，建议取消下行注释以忽略私密隔离区内容：
+# 90_私密隔离区/*
+# !90_私密隔离区/README.md

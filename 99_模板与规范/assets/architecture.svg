@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 610" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="100%" stop-color="#F3F1EC"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="1036" height="606" rx="20" fill="url(#bgGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="520" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">多 AI 共享同一个本地大脑：三层协作架构图</text>
+  <text x="520" y="68" text-anchor="middle" font-size="13.5" fill="#64748B">告别“换个 AI 像失忆搬家” · 官方 Connector 给 AI 装手脚，本范本给 AI 立规矩</text>
+
+  <!-- LAYER 1: AI Agents -->
+  <rect x="40" y="90" width="960" height="106" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="58" y="104" width="124" height="26" rx="6" fill="#EEF2FF"/>
+  <text x="120" y="121" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4338CA">① 你的多个 AI</text>
+  <text x="196" y="121" font-size="13" fill="#475569">随时切换擅长不同任务的助手，进门自动对齐记忆，无需重复自我介绍：</text>
+
+  <g transform="translate(58, 140)">
+    <rect x="0" y="0" width="166" height="40" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="83" y="25" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">Claude Code</text>
+
+    <rect x="182" y="0" width="166" height="40" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="265" y="25" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">Codex / ChatGPT</text>
+
+    <rect x="364" y="0" width="166" height="40" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="447" y="25" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">Antigravity</text>
+
+    <rect x="546" y="0" width="166" height="40" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="629" y="25" text-anchor="middle" font-size="14" font-weight="600" fill="#1E293B">Cursor / Hermes</text>
+
+    <rect x="728" y="0" width="196" height="40" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="826" y="25" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1E293B">豆包 / WorkBuddy 等</text>
+  </g>
+
+  <!-- Connector Arrow 1 -> 2 -->
+  <line x1="520" y1="196" x2="520" y2="228" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- LAYER 2: Obsidian Official Connector -->
+  <rect x="40" y="234" width="960" height="130" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="58" y="248" width="248" height="26" rx="6" fill="url(#purpleGrad)"/>
+  <text x="182" y="265" text-anchor="middle" font-size="12.5" font-weight="600" fill="#FFFFFF">② Obsidian 官方 Connector（手和眼）</text>
+  <text x="320" y="265" font-size="13" fill="#4C1D95">官方仓库 obsidianmd/obsidian-skills · 让 AI 安全调用正在运行的 Obsidian</text>
+
+  <g transform="translate(58, 286)">
+    <rect x="0" y="0" width="296" height="62" rx="10" fill="#FFFFFF" stroke="#DDD6FE"/>
+    <text x="16" y="25" font-size="14" font-weight="700" fill="#5B21B6">obsidian-cli（防断链核心）</text>
+    <text x="16" y="46" font-size="12" fill="#475569">经客户端改名自动更新全库 [[双链]]，删稿进回收站</text>
+
+    <rect x="314" y="0" width="296" height="62" rx="10" fill="#FFFFFF" stroke="#DDD6FE"/>
+    <text x="330" y="25" font-size="14" font-weight="700" fill="#5B21B6">obsidian-bases（动态看板）</text>
+    <text x="330" y="46" font-size="12" fill="#475569">免写代码原生读写 .base 表格视图，自动汇总进展</text>
+
+    <rect x="628" y="0" width="296" height="62" rx="10" fill="#FFFFFF" stroke="#DDD6FE"/>
+    <text x="644" y="25" font-size="14" font-weight="700" fill="#5B21B6">defuddle + markdown（去噪省钱）</text>
+    <text x="644" y="46" font-size="12" fill="#475569">网页一键剥离广告转干净笔记，大幅节省检索 Token</text>
+  </g>
+
+  <!-- Connector Arrow 2 -> 3 -->
+  <line x1="520" y1="364" x2="520" y2="396" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- LAYER 3: This Starter Vault -->
+  <rect x="40" y="402" width="960" height="180" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="58" y="416" width="256" height="26" rx="6" fill="#0F766E"/>
+  <text x="186" y="433" text-anchor="middle" font-size="12.5" font-weight="600" fill="#FFFFFF">③ 本仓库：本地共享记忆库（大脑与规矩）</text>
+  <text x="328" y="433" font-size="13" fill="#0F172A">100% 纯本地 Markdown · 数据主权归你 · 预置 AGENTS.md 多 AI 协作合同</text>
+
+  <g transform="translate(58, 456)">
+    <rect x="0" y="0" width="220" height="108" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="16" y="26" font-size="13.5" font-weight="700" fill="#166534">00_从这里开始（长期身份）</text>
+    <text x="16" y="49" font-size="12" fill="#334155">• ME.md：3 秒读懂你是谁</text>
+    <text x="16" y="70" font-size="12" fill="#334155">• FEEDBACK.md：教训进化台账</text>
+    <text x="16" y="91" font-size="12" fill="#334155">• 2 张开箱即用 .base 看板</text>
+
+    <rect x="234" y="0" width="220" height="108" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="250" y="26" font-size="13.5" font-weight="700" fill="#1E40AF">10_项目 + 30_知识库</text>
+    <text x="250" y="49" font-size="12" fill="#334155">• 手写原稿保护，不擅自重写</text>
+    <text x="250" y="70" font-size="12" fill="#334155">• AI 补充内容放入独立分区</text>
+    <text x="250" y="91" font-size="12" fill="#334155">• 网页剪藏与双链知识网络</text>
+
+    <rect x="468" y="0" width="220" height="108" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="484" y="26" font-size="13.5" font-weight="700" fill="#92400E">20_每日日志（无缝交班）</text>
+    <text x="484" y="49" font-size="12" fill="#334155">• 正文仅追加，不覆盖历史</text>
+    <text x="484" y="70" font-size="12" fill="#334155">• 4 要素精炼总结防爆 Token</text>
+    <text x="484" y="91" font-size="12" fill="#334155">• 换任何 AI 10 秒接上进度</text>
+
+    <rect x="702" y="0" width="222" height="108" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="718" y="26" font-size="13.5" font-weight="700" fill="#991B1B">🔒 90_私密隔离区（红线）</text>
+    <text x="718" y="49" font-size="12" fill="#334155">• 个人日记、敏感资料存放</text>
+    <text x="718" y="70" font-size="12" fill="#334155">• 合同默认严禁业务 AI 读取</text>
+    <text x="718" y="91" font-size="12" fill="#334155">• 看板自动过滤防意外曝光</text>
+  </g>
+</svg>
