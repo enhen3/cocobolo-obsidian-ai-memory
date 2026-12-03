@@ -66,7 +66,7 @@ Obsidian 官方近期推出了 [**Obsidian Skills（官方 Connector）**](https
 | :--- | :--- | :--- |
 | **`obsidian-cli`** | 让 AI 直接和正在运行的 Obsidian 桌面端对话：安全重命名、移动、删除进回收站、秒查全库反向链接与死链 | `AGENTS.md` 强制规定：**改名/删除严禁直接动硬盘文件，必须走 `obsidian-cli`**，确保全库 `[[双链]]` 100% 自动同步零断链 |
 | **`obsidian-bases`** | 让 AI 看懂并编写 Obsidian 原生 `.base` 数据库视图（表格、卡片、看板） | 预置好 `项目进度看板.base` 与 `Agent工作台账.base`，配合 `99_模板与规范/` 标准属性，新建笔记自动上墙 |
-| **`defuddle`** | 抓取外部网页时自动剥离广告、弹窗和侧边栏乱码，提取纯净 Markdown | 搭配 `30_知识库/` 使用，剪藏外部文章可节省 **70% 以上检索 Token**，且支持双链关联回具体项目 |
+| **`defuddle`** | 抓取外部网页时自动剥离广告、弹窗和侧边栏乱码，提取纯净 Markdown | 搭配 `30_知识库/` 使用，显著剥离网页噪音、大幅节省后续检索 Token，且支持双链关联回具体项目 |
 | **`obsidian-markdown`** | 让 AI 熟练使用 `[[双链]]`、YAML 笔记属性、高亮折叠块（Callouts）等原生语法 | 预置 6 大编号目录与权限红线（特别是 **`90_私密隔离区/` 默认严禁业务 AI 读取**，看板也已自动过滤排除） |
 
 ---
@@ -84,10 +84,10 @@ Obsidian 官方近期推出了 [**Obsidian Skills（官方 Connector）**](https
 
 ### 第二步：给你的 AI 装上 Obsidian 官方 Connector
 
-只需在终端运行这一行通用命令（加 `-y` 与 `-g` 全局安装，一次自动识别并配置好电脑上的 Claude Code、Codex、Antigravity、Cursor 等主流工具，且不污染你的笔记库文件夹）：
+只需在终端运行这一行通用命令（加 `-g -y` 全局免确认安装，一次自动识别并配置好电脑上的 Claude Code、Codex、Antigravity、Cursor 等主流工具，且不污染你的笔记库文件夹）：
 
 ```bash
-npx -y skills add https://github.com/obsidianmd/obsidian-skills -g
+npx -y skills add https://github.com/obsidianmd/obsidian-skills -g -y
 ```
 
 <details>
@@ -95,9 +95,9 @@ npx -y skills add https://github.com/obsidianmd/obsidian-skills -g
 
 | AI 工具 | 安装与配置方式 |
 | :--- | :--- |
-| **Claude Code** | 用上方 `npx -y skills add ... -g`，或运行：<br>`claude plugin marketplace add obsidianmd/obsidian-skills`<br>`claude plugin install obsidian@obsidian-skills` |
-| **ChatGPT / Codex** | 用上方 `npx -y skills add ... -g`，或在插件目录添加 `obsidianmd/obsidian-skills` |
-| **Antigravity / Cursor / Kiro** | 直接运行上方 `npx -y skills add https://github.com/obsidianmd/obsidian-skills -g` 自动识别挂载 |
+| **Claude Code** | 用上方 `npx -y skills add ... -g -y`，或运行：<br>`claude plugin marketplace add obsidianmd/obsidian-skills`<br>`claude plugin install obsidian@obsidian-skills` |
+| **ChatGPT / Codex** | 用上方 `npx -y skills add ... -g -y`，或在插件目录添加 `obsidianmd/obsidian-skills` |
+| **Antigravity / Cursor / Kiro** | 直接运行上方 `npx -y skills add https://github.com/obsidianmd/obsidian-skills -g -y` 自动识别挂载 |
 | **Hermes Agent** | 在 Hermes Marketplace 安装，或执行 `hermes plugins install obsidian` |
 | **豆包电脑版 / WorkBuddy / 其他通用 AI** | 无需敲命令装 CLI，直接把工作目录指向本笔记库文件夹（或把根目录 `AGENTS.md` 发给它），同样可以完整使用共享名片、项目追踪与多 AI 日志交接！ |
 
