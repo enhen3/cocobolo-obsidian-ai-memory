@@ -15,7 +15,9 @@ rm -rf "$DIST" && mkdir -p "$DIST"
 
 # 1) Starter：git archive 会跳过 .gitattributes 里标了 export-ignore 的文件
 STARTER=Obsidian-AI-Shared-Memory-Starter
-git archive --format=zip --prefix="$STARTER/" -o "$DIST/$STARTER.zip" HEAD
+mkdir -p "$WORK/$STARTER"
+git archive HEAD | tar -x -C "$WORK/$STARTER"
+(cd "$WORK" && zip -qr -X "$DIST/$STARTER.zip" "$STARTER")
 
 # 2) RedSkill：同一份记忆库内容 + 技能说明
 SKILL=Cocobolo-Obsidian-AI-Memory-RedSkill
