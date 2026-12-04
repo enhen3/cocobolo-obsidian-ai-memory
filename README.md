@@ -1,10 +1,10 @@
 # Cocobolo · Obsidian 多 AI 共享记忆库
 
-> **让 Claude Code、Codex、Antigravity、Cursor、豆包/WorkBuddy 共享同一个本地大脑**——告别“每月换 AI 像失忆大迁徙，每次都要重新自我介绍”。一套纯 Markdown、零代码依赖、原生适配 **Obsidian 官方 Connector（[`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills)）** 的中文开箱即用记忆库范本。
+> **让 Claude Code、Codex、Antigravity、Cursor 等多个 AI 共享同一个本地大脑**——告别“每月换 AI 像失忆大迁徙，每次都要重新自我介绍”。一套纯 Markdown、零代码依赖、原生适配 **[Obsidian 官方 Connectors](https://obsidian.md/help/connectors)（开源技能包 [`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills)）** 的中文开箱即用记忆库范本。豆包电脑版、WorkBuddy 等不在官方支持名单里的 AI，也能把它当普通文件夹读写使用。
 
 ## 复制这句话发给你的 AI（最省心，推荐）
 
-如果你电脑上已经在用 Claude Code、Codex、Antigravity、Cursor 或支持本地电脑模式的 AI 助手，直接复制下面这句话发给它，让它按 [AI 自动部署说明](INSTALL_FOR_AI.md) 帮你一键装好：
+如果你电脑上已经在用 Claude Code、Codex、Antigravity、Cursor 或支持本地电脑模式的 AI 助手，直接复制下面这句话发给它，让它按 [AI 自动部署说明](INSTALL_FOR_AI.md) 帮你一键装好（目前在 macOS 上实测通过，Windows 用户建议先手动下载 ZIP）：
 
 ```text
 请按 https://raw.githubusercontent.com/enhen3/cocobolo-obsidian-ai-memory/main/INSTALL_FOR_AI.md 的说明，帮我部署好 Obsidian 多 AI 共享记忆库，装好后告诉我下一步。
@@ -18,7 +18,7 @@
 
 作者 Cocobolo（Soren）· [MIT License](https://github.com/enhen3/cocobolo-obsidian-ai-memory/blob/main/LICENSE) · 100% 纯本地存储，笔记数据完全归你自己掌控。
 
-*English summary: A zero-dependency, Mandarin-ready Obsidian starter vault paired with the official [Obsidian Skills Connector](https://github.com/obsidianmd/obsidian-skills) (`obsidian-cli`, `obsidian-bases`, `defuddle`), giving Claude Code, Codex, Antigravity, Cursor, and other local AI agents one shared, link-safe local memory.*
+*English summary: A zero-dependency, Mandarin-ready Obsidian starter vault paired with the official [Obsidian Connectors](https://obsidian.md/help/connectors) ([`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills): `obsidian-cli`, `obsidian-bases`, `defuddle`, …), giving Claude Code, Codex, Antigravity, Cursor, and other local AI agents one shared, link-safe local memory.*
 
 ---
 
@@ -58,13 +58,15 @@
 
 ## 三、核心揭秘：它是怎么搭配 Obsidian 官方 Connector 工作的？
 
-Obsidian 官方近期推出了 [**Obsidian Skills（官方 Connector）**](https://github.com/obsidianmd/obsidian-skills)（[官方文档](https://obsidian.md/help/skills)）。很多朋友装完官方插件后依然觉得“不知道怎么用”——因为**官方 Connector 解决的是「给 AI 装上手和眼睛」，而本仓库解决的是「给多个 AI 立好协作规矩和记忆骨架」**。
+Obsidian 官方近期推出了 [**Obsidian Connectors**](https://obsidian.md/help/connectors)（官方连接器），底层是 7 个 MIT 开源的 Agent Skills（[`obsidianmd/obsidian-skills`](https://github.com/obsidianmd/obsidian-skills)）。它不是 Obsidian 内置的 AI，也不是 MCP 服务器，而是一组教 AI 正确读写 Obsidian 格式、调用 Obsidian CLI 的“说明书”。很多朋友装完后依然觉得“不知道怎么用”——因为**官方 Connector 解决的是「给 AI 装上手和眼睛」，而本仓库解决的是「给多个 AI 立好协作规矩和记忆骨架」**。
+
+> 💡 **共享记忆靠的是什么？** 所有 AI 共享的是同一批本地 Markdown 文件本身：AI A 写进日志，AI B 打开同一个文件就能读到。日常读写直接操作文件即可；`obsidian-cli` 的价值在于改名、移动、删除、查死链这类**需要 Obsidian 索引参与**的操作，保证双链不断、删错可回滚。
 
 用一个大白话比喻：**官方 Connector 像是给装修队配齐了专业电钻和水平仪，而本仓库是那份《装修施工图纸与分房管理合同》**，两者合体才能不翻车：
 
 | 官方 Connector 组件 | 给 AI 赋予的原生能力（手和眼） | 本仓库对应的协作规则（大脑与规矩） |
 | :--- | :--- | :--- |
-| **`obsidian-cli`** | 让 AI 直接和正在运行的 Obsidian 桌面端对话：安全重命名、移动、删除进回收站、秒查全库反向链接与死链 | `AGENTS.md` 强制规定：**改名/删除严禁直接动硬盘文件，必须走 `obsidian-cli`**，确保全库 `[[双链]]` 100% 自动同步零断链 |
+| **`obsidian-cli`** | 让 AI 通过 `obsidian` 命令调用正在运行的 Obsidian 桌面端（需安装包 1.12.7+ 并开启 CLI）：安全重命名、移动、删除进回收站、查全库反向链接与死链 | `AGENTS.md` 强制规定：**改名/删除严禁直接动硬盘文件，必须走 `obsidian-cli`**，确保全库 `[[双链]]` 100% 自动同步零断链 |
 | **`obsidian-bases`** | 让 AI 看懂并编写 Obsidian 原生 `.base` 数据库视图（表格、卡片、看板） | 预置好 `项目进度看板.base` 与 `Agent工作台账.base`，配合 `99_模板与规范/` 标准属性，新建笔记自动上墙 |
 | **`defuddle`** | 抓取外部网页时自动剥离广告、弹窗和侧边栏乱码，提取纯净 Markdown | 搭配 `30_知识库/` 使用，显著剥离网页噪音、大幅节省后续检索 Token，且支持双链关联回具体项目 |
 | **`obsidian-markdown`** | 让 AI 熟练使用 `[[双链]]`、YAML 笔记属性、高亮折叠块（Callouts）等原生语法 | 预置 6 大编号目录与权限红线（特别是 **`90_私密隔离区/` 默认严禁业务 AI 读取**，看板也已自动过滤排除） |
@@ -79,27 +81,33 @@ Obsidian 官方近期推出了 [**Obsidian Skills（官方 Connector）**](https
 1. 请先确保电脑上的 Obsidian 已更新至最新版，点击下载 [**Obsidian-AI-Shared-Memory-Starter.zip**](https://github.com/enhen3/cocobolo-obsidian-ai-memory/releases/latest/download/Obsidian-AI-Shared-Memory-Starter.zip)，解压到你电脑常用的文件夹（建议放在 iCloud / Dropbox / 坚果云同步目录里）。
 2. 打开 Obsidian，点击左下角 **管理仓库（Manage vaults）** → 点击**第 2 项「打开本地仓库（Open folder as vault）」** → 选中解压出来的文件夹。
    - ⚠️ **新手必看防坑**：千万**不要**点第 1 项「创建新仓库（Create new vault）」，否则会在文件夹里面套娃新建一个空的同名文件夹！
-3. 打开 Obsidian `设置 → 通用 → 高级` → 开启 **「命令行界面（Command line interface）」** 开关。
+3. 打开 Obsidian `设置 → 通用` → 开启 **「命令行界面（Command line interface）」** 开关，并按提示完成 CLI 注册（需 Obsidian 安装包 **1.12.7 或更高**；CLI 运行时需要 Obsidian 桌面端开着，没开会自动启动）。
    - *(省心提示：本安装包已预先在 `.obsidian/` 中为你默认打开了 `Bases` 动态看板和 `自动更新内部链接`，无需手动再去设置)*
 
 ### 第二步：给你的 AI 装上 Obsidian 官方 Connector
 
-只需在终端运行这一行通用命令（加 `-g -y` 全局免确认安装，一次自动识别并配置好电脑上的 Claude Code、Codex、Antigravity、Cursor 等主流工具，且不污染你的笔记库文件夹）：
+只需在终端运行官方给出的这一行通用命令（需要电脑已安装 Node.js），它会列出你电脑上支持 Agent Skills 的工具，问你要装进哪几个：
 
 ```bash
-npx -y skills add https://github.com/obsidianmd/obsidian-skills -g -y
+npx skills add https://github.com/obsidianmd/obsidian-skills
 ```
+
+> 想全局安装、跳过逐项确认，也可以用 `npx -y skills add https://github.com/obsidianmd/obsidian-skills -g -y`（全局安装不会在你的笔记库文件夹里留下多余文件）。
 
 <details>
 <summary>📌 点此查看各 AI 工具的单独安装方式 / 无命令行工具用法</summary>
 
 | AI 工具 | 安装与配置方式 |
 | :--- | :--- |
-| **Claude Code** | 用上方 `npx -y skills add ... -g -y`，或运行：<br>`claude plugin marketplace add obsidianmd/obsidian-skills`<br>`claude plugin install obsidian@obsidian-skills` |
-| **ChatGPT / Codex** | 用上方 `npx -y skills add ... -g -y`，或在插件目录添加 `obsidianmd/obsidian-skills` |
-| **Antigravity / Cursor / Kiro** | 直接运行上方 `npx -y skills add https://github.com/obsidianmd/obsidian-skills -g -y` 自动识别挂载 |
+| **Claude Code** | 用上方 `npx skills add ...`，或运行：<br>`claude plugin marketplace add obsidianmd/obsidian-skills`<br>`claude plugin install obsidian@obsidian-skills` |
+| **ChatGPT / Codex** | 在 ChatGPT 插件目录添加 Obsidian（ChatGPT、Codex 通用），或运行 `codex plugin marketplace add obsidianmd/obsidian-skills` 后在插件目录安装 |
+| **Antigravity** | `agy plugin install https://github.com/obsidianmd/obsidian-skills` |
+| **Cursor** | 在 Cursor 插件市场（Marketplace）安装 Obsidian，或用上方 `npx skills add ...` |
+| **Kiro** | `kiro-cli powers install obsidian` |
 | **Hermes Agent** | 在 Hermes Marketplace 安装，或执行 `hermes plugins install obsidian` |
-| **豆包电脑版 / WorkBuddy / 其他通用 AI** | 无需敲命令装 CLI，直接把工作目录指向本笔记库文件夹（或把根目录 `AGENTS.md` 发给它），同样可以完整使用共享名片、项目追踪与多 AI 日志交接！ |
+| **豆包电脑版 / WorkBuddy / 其他通用 AI**（不在官方支持名单内） | 无需装技能包，直接把工作目录指向本笔记库文件夹（或把根目录 `AGENTS.md` 发给它），就能使用共享名片、项目追踪与多 AI 日志交接；只是改名/删除时没有 `obsidian-cli` 保护双链，需要先向你确认。 |
+
+完整的官方安装说明见 [Obsidian Help · Connectors](https://obsidian.md/help/connectors)。
 
 </details>
 
@@ -159,7 +167,7 @@ Obsidian-AI-Shared-Memory-Starter/
 
 ## 八、中国大陆用户多端同步方案参考（不必强买美元订阅）
 
-Obsidian 官方 Sync 年付约 \$4/月。如果你只是在自己的电脑、手机或两台电脑间同步这份记忆库，下面几种方案完全够用：
+Obsidian 官方 Sync 是按月或按年付费的订阅服务（价格以 [官网](https://obsidian.md/sync) 为准）。如果你只是在自己的电脑、手机或两台电脑间同步这份记忆库，下面几种方案完全够用：
 
 | 同步方案 | 适合人群与优点 | 注意事项 |
 | :--- | :--- | :--- |
