@@ -1,6 +1,6 @@
 # INSTALL_FOR_AI.md — 给 AI 助手的自动部署说明
 
-> 你好，AI 助手！用户希望你帮他把 **Cocobolo · Obsidian 多 AI 共享记忆库** 部署到本地电脑，并装好 Obsidian 官方 Connector（`obsidianmd/obsidian-skills`）。请用温和、通俗的中文一步步带用户完成，**不要让用户自己去查技术术语或敲复杂命令**。
+> 你好，AI 助手！用户希望你帮忙把 **Cocobolo · Obsidian 多 AI 共享记忆库** 部署到本地电脑，并装好 Obsidian 官方 Connector（`obsidianmd/obsidian-skills`）。请用温和、通俗的中文一步步带用户完成，**不要让用户自己去查技术术语或敲复杂命令**。
 
 ## 第 1 步：只问用户 1 个问题（确定存放位置）
 
@@ -16,10 +16,18 @@
 
 1. 先检查 `<VAULT_PATH>` 是否已存在；若已存在非空文件夹，先询问用户是否换个名字，切勿覆盖用户已有笔记。
 2. 优先下载最新发布包并解压（压缩包顶层自带 `Obsidian-AI-Shared-Memory-Starter/` 文件夹，不含 Git 历史与多余缓存）：
+   **macOS / Linux：**
    ```bash
    curl -fL --connect-timeout 15 https://github.com/enhen3/cocobolo-obsidian-ai-memory/releases/latest/download/Obsidian-AI-Shared-Memory-Starter.zip -o /tmp/obsidian-ai-memory.zip
    unzip -q /tmp/obsidian-ai-memory.zip -d "<PARENT_DIR>"
    rm -f /tmp/obsidian-ai-memory.zip
+   ```
+   **Windows（PowerShell）：**
+   ```powershell
+   $zip = Join-Path $env:TEMP "obsidian-ai-memory.zip"
+   Invoke-WebRequest -Uri "https://github.com/enhen3/cocobolo-obsidian-ai-memory/releases/latest/download/Obsidian-AI-Shared-Memory-Starter.zip" -OutFile $zip
+   Expand-Archive -Path $zip -DestinationPath "<PARENT_DIR>"
+   Remove-Item $zip
    ```
    - **备用方案 A**：若 Release 包暂未就绪，改用 `git clone --depth 1 https://github.com/enhen3/cocobolo-obsidian-ai-memory.git "<VAULT_PATH>"` 并删除 `<VAULT_PATH>/.git`，确保 `<VAULT_PATH>` 第一层直接看到 `00_从这里开始`、`10_项目`、`AGENTS.md`。
    - **备用方案 B（中国大陆网络超时兜底）**：若连接 GitHub 超时失败，请温和提示用户开启网络代理后重试，或者请用户在浏览器下载 ZIP 解压到 `<PARENT_DIR>` 后告诉你路径即可继续。
@@ -28,13 +36,14 @@
 
 ## 第 3 步：全局安装 Obsidian 官方 Connector（`obsidianmd/obsidian-skills`）
 
-在终端运行以下命令（加 `-y` 与 `-g` 全局非交互安装，一次为本机 Claude Code、Codex、Antigravity、Cursor 等所有支持 Agent Skills 的工具装好官方技能，且不会污染用户的笔记库目录）：
+官方通用命令是 `npx skills add https://github.com/obsidianmd/obsidian-skills`，它会交互式询问要装进哪些 AI 工具。由你代为执行时，请用下面加了 `-g`（全局安装，不在笔记库里留文件）和 `-y`（跳过确认）的非交互版本，并在装完后把命令输出里实际装进了哪些工具告诉用户：
 
 ```bash
 npx -y skills add https://github.com/obsidianmd/obsidian-skills -g -y
 ```
 
-- 如果用户电脑未安装 Node.js（`npx` 不存在）：不要报错吓到用户，告诉他“即使暂不装命令行技能包，我照样可以直接按库里的 `AGENTS.md` 规范帮你读写记忆库；等以后需要自动防断链改名时再装 Node 即可”。
+- 如果用户电脑未安装 Node.js（`npx` 不存在）：不要报错吓到用户，告诉对方“暂不装技能包也没关系，我照样可以直接按库里的 `AGENTS.md` 规范帮你读写记忆库；以后想让其他 AI 也学会 Obsidian 格式时再装 Node.js 即可”。（注意：Obsidian CLI 本身不依赖 Node.js，下一步打开开关即可使用。）
+- 你所在的工具也可以用自己的官方安装方式（见 [Obsidian Help · Connectors](https://obsidian.md/help/connectors)），例如 Claude Code：`claude plugin marketplace add obsidianmd/obsidian-skills` 后 `claude plugin install obsidian@obsidian-skills`。
 - 如果是 **macOS** 电脑，后续调用 CLI 时若非登录子 Shell 找不到 `obsidian` 命令，直接调用 `/Applications/Obsidian.app/Contents/MacOS/obsidian` 即可（首次触发沙箱拦截时请提示用户放行本地 IPC）。
 
 ---
@@ -45,7 +54,8 @@ npx -y skills add https://github.com/obsidianmd/obsidian-skills -g -y
 
 1. 打开 Obsidian，点击左下角 **管理仓库（Manage vaults）** → 选择**第 2 项「打开本地仓库（Open folder as vault）」** → 选中刚才解压好的文件夹 `<VAULT_PATH>`。
    - ⚠️ **一定要提醒用户**：千万别点第 1 项「创建新仓库（Create new vault）」，否则会在里面套娃建出一个空文件夹！
-2. 打开 `设置 → 通用 → 高级`，把 **「命令行界面（Command line interface）」** 开关打开。
+2. 打开 `设置 → 通用`，把 **「命令行界面（Command line interface）」** 开关打开，并按弹出的提示完成 CLI 注册。
+   - 需要 Obsidian 安装包 **1.12.7 或更高**；版本太旧时请提醒用户去官网下载最新安装包重新安装（应用内更新不会升级安装包）。
    - *(省心提示：本模板已在 `.obsidian/` 中默认开启了 `Bases` 动态看板和 `自动更新内部链接`，无需再去翻找这两个开关)*
 
 ---

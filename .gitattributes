@@ -1,0 +1,7 @@
+# 以下文件只属于 GitHub 仓库，不打进用户下载的记忆库安装包
+.gitattributes export-ignore
+.github/ export-ignore
+docs/ export-ignore
+packaging/ export-ignore
+README.en.md export-ignore
+CHANGELOG.md export-ignore
