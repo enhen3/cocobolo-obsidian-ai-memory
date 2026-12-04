@@ -1,0 +1,30 @@
+name: 安装求助
+description: 装不上、打不开、AI 找不到 obsidian 命令？在这里提问
+labels: ["安装求助"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: 电脑系统
+      options: [macOS, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: 你用的 AI 工具
+      placeholder: 例如 Claude Code、Codex、Antigravity、Cursor
+    validations:
+      required: true
+  - type: input
+    id: obsidian
+    attributes:
+      label: Obsidian 版本（设置 → 关于，安装包版本）
+      placeholder: 例如 1.12.7
+  - type: textarea
+    id: what
+    attributes:
+      label: 卡在哪一步、看到了什么报错
+      description: 直接粘贴报错原文或截图，越具体越好。请不要贴出私人笔记内容。
+    validations:
+      required: true

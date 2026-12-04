@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用交流（Discussions）
+    url: https://github.com/enhen3/cocobolo-obsidian-ai-memory/discussions
+    about: 用法讨论、分享你的配置，都可以来这里

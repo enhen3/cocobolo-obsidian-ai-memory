@@ -1,0 +1,10 @@
+name: 问题反馈或建议
+description: 文档写错了、规则不好用，或者你有改进想法
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 说说情况
+      description: 哪个文件、哪一段，以及你希望怎么改
+    validations:
+      required: true
